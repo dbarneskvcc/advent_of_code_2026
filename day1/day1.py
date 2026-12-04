@@ -25,9 +25,49 @@ class Day1:
     def solve_problem_1(self):
         """Solve problem 1"""
 
-        self.ui.print_warning("Solution not implemented yet.")
+        counts = {}
+
+        # Get the lines of input
+        # lines = self.file_reader.read_lines("day1/sample.txt")
+        lines = self.file_reader.read_lines("day1/input.txt")
+
+        for entry in lines:
+            num = entry.strip()
+
+            if num not in counts:
+                counts[num] = 0
+            counts[num] += 1
+
+        sorted_counts = dict(
+            sorted(counts.items(), key=lambda item: item[1], reverse=True)
+        )
+        total = (
+            int(list(sorted_counts.keys())[0])
+            * int(list(sorted_counts.keys())[1])
+            * int(list(sorted_counts.keys())[2])
+        )
+        print(total)
 
     def solve_problem_2(self):
         """Solve problem 2"""
 
-        self.ui.print_warning("Solution not implemented yet.")
+        counts = {}
+
+        # Get the lines of input
+        # lines = self.file_reader.read_lines("day1/sample.txt")
+        lines = self.file_reader.read_lines("day1/input.txt")
+
+        for entry in lines:
+            num = entry.strip()
+
+            if num not in counts:
+                counts[num] = 0
+            counts[num] += 1
+
+        sorted_counts = dict(sorted(counts.items(), key=lambda item: item[1]))
+        total = (
+            int(list(sorted_counts.keys())[0])
+            * int(list(sorted_counts.keys())[1])
+            * int(list(sorted_counts.keys())[2])
+        )
+        print(total)
