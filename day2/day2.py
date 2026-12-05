@@ -25,9 +25,90 @@ class Day2:
     def solve_problem_1(self):
         """Solve problem 1"""
 
-        self.ui.print_warning("Solution not implemented yet.")
+        steps = ["r", "o", "y", "g", "b", "v"]
+        count = 0
+
+        # Get the lines of input
+        # line = self.file_reader.read_lines("day2/sample.txt")[0]
+        line = self.file_reader.read_lines("day2/input.txt")[0]
+
+        entries = list(line)
+        # print(entries)
+
+        current = 0
+        for entry in entries:
+            # print(f"Distance is: {count}")
+            # print(f"On entry {entry}")
+            current_steps = 0
+            if entry == steps[current]:
+                current_steps += 1
+                current += 1
+                if current % len(steps) == 0:
+                    current = 0
+
+            while entry != steps[current]:
+                current_steps += 1
+                current += 1
+                if current % len(steps) == 0:
+                    current = 0
+                # print(f"Current is: {current}")
+                # print(f"Count is: {count}")
+            # print(f"Current steps are: {current_steps}")
+            count += current_steps
+
+        print(f"Total steps are: {count}")
 
     def solve_problem_2(self):
         """Solve problem 2"""
 
-        self.ui.print_warning("Solution not implemented yet.")
+        steps = ["r", "o", "y", "g", "b", "v"]
+        count = 0
+
+        instruction_counts = {}
+
+        # Get the lines of input
+        # line = self.file_reader.read_lines("day2/sample.txt")[0]
+        line = self.file_reader.read_lines("day2/input.txt")[0]
+
+        entries = list(line)
+        # print(entries)
+
+        for entry in entries:
+            if entry not in instruction_counts:
+                instruction_counts[entry] = 0
+            instruction_counts[entry] += 1
+
+        print(instruction_counts)
+
+        entries = (
+            "r" * instruction_counts["r"]
+            + "v" * instruction_counts["v"]
+            + "b" * instruction_counts["b"]
+            + "g" * instruction_counts["g"]
+            # + "y" * instruction_counts["y"]
+            + "o" * instruction_counts["o"]
+        )
+        print(entries)
+
+        current = 0
+        for entry in entries:
+            # print(f"Distance is: {count}")
+            # print(f"On entry {entry}")
+            current_steps = 0
+            if entry == steps[current]:
+                current_steps += 1
+                current += 1
+                if current % len(steps) == 0:
+                    current = 0
+
+            while entry != steps[current]:
+                current_steps += 1
+                current += 1
+                if current % len(steps) == 0:
+                    current = 0
+                # print(f"Current is: {current}")
+                # print(f"Count is: {count}")
+            # print(f"Current steps are: {current_steps}")
+            count += current_steps
+
+        print(f"Total steps are: {count}")
